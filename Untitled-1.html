@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pedido de Pasta</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+margin:0;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+/* LADO IZQUIERDO */
+
+.left{
+width:50%;
+background:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.left img{
+width:70%;
+border-radius:10px;
+}
+
+.logo{
+font-size:35px;
+margin-bottom:20px;
+color:#444;
+}
+
+/* LADO DERECHO */
+
+.right{
+width:50%;
+background:#f9f9f9;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+form{
+background:white;
+padding:30px;
+border-radius:10px;
+width:300px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#b33;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#800;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<div class="logo">🍝 Pasta House</div>
+
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9">
+
+</div>
+
+<div class="right">
+
+<form id="form">
+
+<h2>Realiza tu pedido</h2>
+
+<label>Pasta</label>
+
+<select name="pasta">
+<option>Alfredo</option>
+<option>Pesto</option>
+<option>Puttanesca</option>
+</select>
+
+<input type="text" name="nombre" placeholder="Nombre" required>
+
+<input type="text" name="direccion" placeholder="Dirección" required>
+
+<input type="tel" name="telefono" placeholder="Teléfono" required>
+
+<button type="submit">Enviar Pedido</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const scriptURL = "AQUI_VA_TU_LINK_DE_GOOGLE_SCRIPT"
+
+const form = document.forms['form']
+
+form.addEventListener('submit', e => {
+e.preventDefault()
+
+fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+.then(response => alert("Pedido enviado"))
+.catch(error => alert("Error"))
+})
+
+</script>
+
+</body>
+</html>
